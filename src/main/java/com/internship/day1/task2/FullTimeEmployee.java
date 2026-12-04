@@ -1,4 +1,4 @@
-package task2;
+package com.internship.day1.task2;
 
 public class FullTimeEmployee extends Employee implements Payable {
 

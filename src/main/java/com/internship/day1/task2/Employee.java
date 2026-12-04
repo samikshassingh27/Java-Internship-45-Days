@@ -1,4 +1,4 @@
-package task2;
+package com.internship.day1.task2;
 
 public abstract class Employee {
     private int employeeId;
