@@ -12,18 +12,20 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Name is required")
-    @Column(nullable = false)
+    @NotBlank(message = "Student name is required")
+    @Size(min = 2, max = 100,
+            message = "Name must contain 2 to 100 characters")
+    @Column(nullable = false, length = 100)
     private String name;
 
     @NotBlank(message = "Email is required")
-    @Email(message = "Enter a valid email")
+    @Email(message = "Enter a valid email address")
     @Column(nullable = false, unique = true)
     private String email;
 
-    @NotBlank(message = "Course is required")
+    @NotBlank(message = "Department is required")
     @Column(nullable = false)
-    private String course;
+    private String department;
 
     @NotNull(message = "Marks are required")
     @DecimalMin(value = "0.0", message = "Marks cannot be negative")
@@ -34,15 +36,20 @@ public class Student {
     public Student() {
     }
 
-    public Student(String name, String email, String course, Double marks) {
+    public Student(String name, String email,
+                   String department, Double marks) {
         this.name = name;
         this.email = email;
-        this.course = course;
+        this.department = department;
         this.marks = marks;
     }
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getName() {
@@ -61,12 +68,12 @@ public class Student {
         this.email = email;
     }
 
-    public String getCourse() {
-        return course;
+    public String getDepartment() {
+        return department;
     }
 
-    public void setCourse(String course) {
-        this.course = course;
+    public void setDepartment(String department) {
+        this.department = department;
     }
 
     public Double getMarks() {
