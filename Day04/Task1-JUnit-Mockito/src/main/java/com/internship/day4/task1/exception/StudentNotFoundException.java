@@ -1,4 +1,4 @@
-package com.internship.task1.exception;
+package com.internship.day4.task1.exception;
 
 public class StudentNotFoundException extends RuntimeException {
 
